@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b49">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Ravi Anveshana Social Manager</title>
+<meta name="description" content="Ravi Anveshana Social Media Manager">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Ravi Anveshana Social Media Manager</title>
 <style>
-:root{--navy:#071b49;--blue:#1769e0;--gold:#ffd43b;--bg:#f3f6fb}
+:root{--navy:#071b49;--blue:#1769e0;--bg:#f3f6fb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Arial;color:#14213d}
 header{background:linear-gradient(135deg,#06163b,#123d86);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}
 h1{font-size:24px;margin:0}header p{margin:6px 0 0;color:#dce7ff}
@@ -15,12 +19,12 @@ main{max-width:680px;margin:auto;padding:16px}
 .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .platform{border:1px solid #dce3ef;border-radius:13px;padding:12px 5px;text-align:center;font-weight:650;font-size:13px}
 .platform b{display:block;font-size:24px;margin-bottom:4px}
-label{display:block;font-weight:650;margin:12px 0 6px}input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+label{display:block;font-weight:650;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
 textarea{min-height:88px;resize:vertical}.file{padding:12px;background:#f7f9fd;border:1px dashed #8aa4ce;border-radius:12px}
 button{border:0;border-radius:12px;padding:14px 16px;font-weight:750;font-size:15px;cursor:pointer}
 .primary{background:linear-gradient(90deg,#155eef,#8b32d8);color:white;width:100%;margin-top:14px}
-.secondary{background:#eaf1ff;color:#15469c}.muted{color:#64748b;font-size:13px}
-.status{padding:10px;border-radius:10px;background:#fff8dc;color:#775b00;font-size:13px;line-height:1.5}
+.muted{color:#64748b;font-size:13px}.status{padding:10px;border-radius:10px;background:#fff8dc;color:#775b00;font-size:13px;line-height:1.5}
 .preview{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;display:none}
 footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 </style>
@@ -47,21 +51,22 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <label for="ytTitle">YouTube title</label><input id="ytTitle" maxlength="100" placeholder="Enter YouTube title">
 <label for="description">YouTube description</label><textarea id="description" placeholder="Add video description and details"></textarea>
 <label for="tags">Hashtags / tags</label><input id="tags" placeholder="#RaviAnveshana #Farming #Telugu">
-<div style="margin-top:14px"><label><input type="checkbox" checked> Instagram Reels (if video meets platform requirements)</label>
+<div style="margin-top:14px">
+<label><input type="checkbox" checked> Instagram Reels (if video meets platform requirements)</label>
 <label><input type="checkbox" checked> Facebook Page / Reels</label>
-<label><input type="checkbox" checked> YouTube Shorts / Video</label></div>
+<label><input type="checkbox" checked> YouTube Shorts / Video</label>
+</div>
 <button class="primary" id="publish">Publish to selected platforms</button>
 <p class="status" id="status" role="status">Demo mode: this starter app does not publish yet. Official Meta and Google login/API setup is required before live publishing.</p>
 </section>
-<section class="card">
-<h3 style="margin:0 0 8px">Publishing history</h3><p class="muted" id="history">No posts in this demo yet.</p>
-</section>
+<section class="card"><h3 style="margin:0 0 8px">Publishing history</h3><p class="muted" id="history">No posts in this demo yet.</p></section>
 <footer>Ravi Anveshana · Starter prototype · Not affiliated with Meta or Google</footer>
 </main>
 <script>
-const media=document.getElementById('media'), img=document.getElementById('imagePreview'), vid=document.getElementById('videoPreview');
+const media=document.getElementById('media'),img=document.getElementById('imagePreview'),vid=document.getElementById('videoPreview');
 media.addEventListener('change',()=>{img.style.display='none';vid.style.display='none';if(!media.files[0])return;const u=URL.createObjectURL(media.files[0]);if(media.files[0].type.startsWith('image/')){img.src=u;img.style.display='block'}else if(media.files[0].type.startsWith('video/')){vid.src=u;vid.style.display='block'}});
-document.getElementById('publish').addEventListener('click',()=>{const f=media.files[0];if(!f){document.getElementById('status').textContent='Please choose a photo or video first.';return;}document.getElementById('status').textContent='Your post is prepared. Live publishing is not enabled yet; Meta and YouTube API credentials plus a secure backend must be configured.';document.getElementById('history').textContent='Prepared locally: '+f.name+' · '+new Date().toLocaleString();});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+document.getElementById('publish').addEventListener('click',()=>{const f=media.files[0];const status=document.getElementById('status');if(!f){status.textContent='Please choose a photo or video first.';return;}status.textContent='Your post is prepared. Live publishing is not enabled yet; Meta and YouTube API credentials plus a secure backend must be configured.';document.getElementById('history').textContent='Prepared locally: '+f.name+' · '+new Date().toLocaleString();});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.log('Service worker registration failed',err)));}
 </script>
-</body></html>
+</body>
+</html>
