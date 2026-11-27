@@ -97,19 +97,41 @@ publishBtn.addEventListener("click", async () => {
 
   publishBtn.disabled = true;
   try {
-    showStatus("1/2: మీడియా Cloudflare R2కి Upload అవుతోంది...");
-    const uploadResponse = await fetch(API_BASE + "/upload", {
-      method: "POST",
-      headers: {
-        "X-API-Secret": secret,
-        "X-File-Name": file.name,
-        "Content-Type": file.type || "application/octet-stream"
-      },
-      body: file
-    });
-    const uploaded = await readJson(uploadResponse);
-    if (!uploaded.mediaUrl) throw new Error("Upload అయింది కానీ mediaUrl రాలేదు.");
-    showStatus("2/2: Instagram‌కు పంపుతున్నాం. దయచేసి వేచి ఉండండి...");
+   showStatus("1/2: Cloudflare R2కి Upload URL తీసుకుంటున్నాం...");
+
+const urlResponse = await fetch(API_BASE + "/upload-url", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-API-Secret": secret
+  },
+  body: JSON.stringify({
+    fileName: file.name,
+    contentType: file.type || "application/octet-stream"
+  })
+});
+
+const uploadInfo = await readJson(urlResponse);
+
+const putResponse = await fetch(uploadInfo.uploadUrl, {
+  method: "PUT",
+  headers: uploadInfo.uploadHeaders,
+  body: file
+});
+
+if (!putResponse.ok) {
+  throw new Error("R2 Upload విఫలమైంది.");
+}
+
+const uploaded = {
+  mediaUrl: uploadInfo.mediaUrl
+};
+
+if (!uploaded.mediaUrl) {
+  throw new Error("Media URL లభించలేదు.");
+}
+
+showStatus("2/2: Instagramకి పంపిస్తున్నాం...");
 
     const isVideo = file.type.startsWith("video/");
     const publishResponse = await fetch(API_BASE + "/publish", {
