@@ -1,72 +1,160 @@
 <!doctype html>
-<html lang="en">
+<html lang="te">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071b49">
-<meta name="description" content="Ravi Anveshana Social Media Manager">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>Ravi Anveshana Social Media Manager</title>
+<title>Ravi Anveshana Social Manager</title>
 <style>
-:root{--navy:#071b49;--blue:#1769e0;--bg:#f3f6fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Arial;color:#14213d}
-header{background:linear-gradient(135deg,#06163b,#123d86);color:white;padding:24px 18px 28px;border-radius:0 0 24px 24px}
-h1{font-size:24px;margin:0}header p{margin:6px 0 0;color:#dce7ff}
-main{max-width:680px;margin:auto;padding:16px}
-.card{background:white;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 18px #13264a12}
-.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.platform{border:1px solid #dce3ef;border-radius:13px;padding:12px 5px;text-align:center;font-weight:650;font-size:13px}
-.platform b{display:block;font-size:24px;margin-bottom:4px}
-label{display:block;font-weight:650;margin:12px 0 6px}
-input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
-textarea{min-height:88px;resize:vertical}.file{padding:12px;background:#f7f9fd;border:1px dashed #8aa4ce;border-radius:12px}
-button{border:0;border-radius:12px;padding:14px 16px;font-weight:750;font-size:15px;cursor:pointer}
-.primary{background:linear-gradient(90deg,#155eef,#8b32d8);color:white;width:100%;margin-top:14px}
-.muted{color:#64748b;font-size:13px}.status{padding:10px;border-radius:10px;background:#fff8dc;color:#775b00;font-size:13px;line-height:1.5}
-.preview{max-width:100%;max-height:220px;border-radius:12px;margin-top:10px;display:none}
-footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+:root{--navy:#071b49;--blue:#1769e0;--bg:#f3f6fb;--ink:#172033;--muted:#667085}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#06163b,#123d86);color:white;padding:26px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#dce7ff}
+main{max-width:720px;margin:18px auto;padding:0 14px 30px}
+.card{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #13264a12}
+h2{font-size:18px;margin:0 0 14px}.hint{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-weight:650;font-size:14px;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d6deeb;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:11px;padding:13px 17px;background:linear-gradient(90deg,#1769e0,#7548d8);color:white;font-weight:700;font-size:15px;width:100%;margin-top:16px}
+button:disabled{opacity:.55}
+.preview{max-width:100%;max-height:300px;display:none;margin-top:12px;border-radius:12px}
+.status{padding:12px;border-radius:10px;background:#eef4ff;margin-top:14px;white-space:pre-wrap;font-size:14px}
+.small{font-size:12px;color:var(--muted)}.check{display:flex;align-items:center;gap:9px;margin-top:12px}.check input{width:auto}
 </style>
 </head>
 <body>
 <header><h1>Ravi Anveshana</h1><p>Social Media Manager · Create · Upload · Publish</p></header>
 <main>
 <section class="card">
-<h2 style="margin:0 0 12px;font-size:18px">Connected platforms</h2>
-<div class="platforms">
-<div class="platform"><b>📸</b>Instagram<br><span class="muted">Creator</span></div>
-<div class="platform"><b>f</b>Facebook<br><span class="muted">Page</span></div>
-<div class="platform"><b>▶️</b>YouTube<br><span class="muted">Channel</span></div>
-</div>
-<p class="muted">These are your intended destinations. Secure account connection is the next setup step.</p>
+<h2>Instagram కనెక్షన్</h2>
+<p class="hint">మీ Cloudflare Worker ద్వారా Instagram Creator ఖాతాకు ఫోటో లేదా Reel పంపడానికి ఈ వివరాలు అవసరం.</p>
+<label for="apiSecret">API Secret</label>
+<input id="apiSecret" type="password" autocomplete="off" placeholder="మీ Cloudflare API_SECRET ఇక్కడ నమోదు చేయండి">
+<p class="small">ఈ Secret‌ను ఎవరికీ పంపకండి. ఈ పేజీలో మాత్రమే నమోదు చేయండి.</p>
 </section>
 <section class="card">
-<h2 style="margin:0;font-size:18px">Create a post</h2>
-<label for="media">Choose video or photo</label>
-<input class="file" id="media" type="file" accept="image/*,video/*">
-<img id="imagePreview" class="preview" alt="Selected media preview">
-<video id="videoPreview" class="preview" controls></video>
-<label for="caption">Caption</label><textarea id="caption" placeholder="Write your Ravi Anveshana caption..."></textarea>
-<label for="ytTitle">YouTube title</label><input id="ytTitle" maxlength="100" placeholder="Enter YouTube title">
-<label for="description">YouTube description</label><textarea id="description" placeholder="Add video description and details"></textarea>
-<label for="tags">Hashtags / tags</label><input id="tags" placeholder="#RaviAnveshana #Farming #Telugu">
-<div style="margin-top:14px">
-<label><input type="checkbox" checked> Instagram Reels (if video meets platform requirements)</label>
-<label><input type="checkbox" checked> Facebook Page / Reels</label>
-<label><input type="checkbox" checked> YouTube Shorts / Video</label>
-</div>
-<button class="primary" id="publish">Publish to selected platforms</button>
-<p class="status" id="status" role="status">Demo mode: this starter app does not publish yet. Official Meta and Google login/API setup is required before live publishing.</p>
+<h2>పోస్ట్ తయారు చేయండి</h2>
+<label for="media">ఫోటో లేదా వీడియో ఎంచుకోండి</label>
+<input id="media" type="file" accept="image/jpeg,image/png,video/mp4,video/quicktime">
+<img id="previewImage" class="preview" alt="ఎంచుకున్న ఫోటో ప్రివ్యూ">
+<video id="previewVideo" class="preview" controls></video>
+<label for="caption">Instagram Caption</label>
+<textarea id="caption" maxlength="2200" placeholder="మీ Ravi Anveshana క్యాప్షన్ రాయండి..."></textarea>
+<div class="check"><input id="shareToFeed" type="checkbox" checked><label for="shareToFeed" style="margin:0">Reel‌ను Feed‌లో కూడా Share చేయండి</label></div>
+<button id="publishBtn" type="button">Instagram‌లో Publish చేయండి</button>
+<div id="status" class="status" role="status">ఫోటో/వీడియో ఎంచుకుని, API Secret నమోదు చేసిన తర్వాత Publish నొక్కండి.</div>
 </section>
-<section class="card"><h3 style="margin:0 0 8px">Publishing history</h3><p class="muted" id="history">No posts in this demo yet.</p></section>
-<footer>Ravi Anveshana · Starter prototype · Not affiliated with Meta or Google</footer>
+<section class="card">
+<h2>గమనిక</h2>
+<p class="hint">Instagram ప్రచురణకు మీడియా URL పబ్లిక్‌గా అందుబాటులో ఉండాలి. వీడియో ప్రాసెసింగ్‌కు కొంత సమయం పట్టవచ్చు. Instagram ఖాతా, టోకెన్, మీడియా ఫార్మాట్ లేదా Meta అనుమతుల సమస్య ఉంటే ఇక్కడ లోపం కనిపిస్తుంది.</p>
+<p class="hint"><b>ప్రస్తుతం:</b> ఈ వెర్షన్ Instagram publishing మాత్రమే ప్రయత్నిస్తుంది. Facebook Page మరియు YouTube‌కు వేర్వేరు అధికారిక కనెక్షన్లు ఇంకా అవసరం.</p>
+</section>
 </main>
 <script>
-const media=document.getElementById('media'),img=document.getElementById('imagePreview'),vid=document.getElementById('videoPreview');
-media.addEventListener('change',()=>{img.style.display='none';vid.style.display='none';if(!media.files[0])return;const u=URL.createObjectURL(media.files[0]);if(media.files[0].type.startsWith('image/')){img.src=u;img.style.display='block'}else if(media.files[0].type.startsWith('video/')){vid.src=u;vid.style.display='block'}});
-document.getElementById('publish').addEventListener('click',()=>{const f=media.files[0];const status=document.getElementById('status');if(!f){status.textContent='Please choose a photo or video first.';return;}status.textContent='Your post is prepared. Live publishing is not enabled yet; Meta and YouTube API credentials plus a secure backend must be configured.';document.getElementById('history').textContent='Prepared locally: '+f.name+' · '+new Date().toLocaleString();});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.log('Service worker registration failed',err)));}
+const API_BASE = "https://ravi-anveshana-social-api.ravikumar-bommalaa.workers.dev";
+const fileInput = document.getElementById("media");
+const imagePreview = document.getElementById("previewImage");
+const videoPreview = document.getElementById("previewVideo");
+const statusBox = document.getElementById("status");
+const publishBtn = document.getElementById("publishBtn");
+let previewUrl = "";
+
+fileInput.addEventListener("change", () => {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  imagePreview.style.display = "none";
+  videoPreview.style.display = "none";
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+  previewUrl = URL.createObjectURL(file);
+  if (file.type.startsWith("image/")) {
+    imagePreview.src = previewUrl;
+    imagePreview.style.display = "block";
+  } else if (file.type.startsWith("video/")) {
+    videoPreview.src = previewUrl;
+    videoPreview.style.display = "block";
+  }
+});
+
+function showStatus(message) { statusBox.textContent = message; }
+
+async function readJson(response) {
+  const text = await response.text();
+  let data;
+  try { data = JSON.parse(text); } catch { throw new Error("Server JSON ఇవ్వలేదు: " + text.slice(0,250)); }
+  if (!response.ok) throw new Error(data.error || data.message || ("HTTP " + response.status));
+  return data;
+}
+
+publishBtn.addEventListener("click", async () => {
+  const file = fileInput.files && fileInput.files[0];
+  const secret = document.getElementById("apiSecret").value.trim();
+  const caption = document.getElementById("caption").value.trim();
+  if (!secret) return showStatus("ముందుగా API_SECRET నమోదు చేయండి.");
+  if (!file) return showStatus("ముందుగా ఫోటో లేదా వీడియో ఎంచుకోండి.");
+  if (!file.type.startsWith("image/") && !file.type.startsWith("video/"))
+    return showStatus("JPG/PNG ఫోటో లేదా MP4/MOV వీడియో మాత్రమే ఎంచుకోండి.");
+
+  publishBtn.disabled = true;
+  try {
+    showStatus("1/2: మీడియా Cloudflare R2కి Upload అవుతోంది...");
+    const uploadResponse = await fetch(API_BASE + "/upload", {
+      method: "POST",
+      headers: {
+        "X-API-Secret": secret,
+        "X-File-Name": file.name,
+        "Content-Type": file.type || "application/octet-stream"
+      },
+      body: file
+    });
+    const uploaded = await readJson(uploadResponse);
+    if (!uploaded.mediaUrl) throw new Error("Upload అయింది కానీ mediaUrl రాలేదు.");
+    showStatus("2/2: Instagram‌కు పంపుతున్నాం. దయచేసి వేచి ఉండండి...");
+
+    const isVideo = file.type.startsWith("video/");
+    const publishResponse = await fetch(API_BASE + "/publish", {
+      method: "POST",
+      headers: {"Content-Type":"application/json","X-API-Secret":secret},
+      body: JSON.stringify({
+        type: isVideo ? "reel" : "image",
+        mediaUrl: uploaded.mediaUrl,
+        caption,
+        shareToFeed: document.getElementById("shareToFeed").checked
+      })
+    });
+    let result = await readJson(publishResponse);
+
+    if (publishResponse.status === 202 || (result.success === false && result.creation_id)) {
+      const creationId = result.creation_id || result.creationId;
+      if (creationId) {
+        for (let i=0; i<8; i++) {
+          await new Promise(resolve => setTimeout(resolve, 10000));
+          showStatus("Instagram వీడియోను ప్రాసెస్ చేస్తోంది... (" + (i+1) + "/8)");
+          const pollResponse = await fetch(API_BASE + "/publish-container", {
+            method:"POST",
+            headers:{"Content-Type":"application/json","X-API-Secret":secret},
+            body:JSON.stringify({creationId})
+          });
+          result = await readJson(pollResponse);
+          if (result.success) break;
+          if (result.status && result.status !== "IN_PROGRESS" && result.status !== "PUBLISHED") {
+            throw new Error(result.message || ("Instagram status: " + result.status));
+          }
+        }
+      }
+    }
+    if (result.success) {
+      showStatus("పబ్లిష్ అభ్యర్థన విజయవంతంగా పూర్తయింది!\n" + (result.message || "Instagram content published.") +
+        (result.media_id ? "\nMedia ID: " + result.media_id : ""));
+    } else {
+      showStatus("Instagram నుంచి పూర్తి విజయ నిర్ధారణ రాలేదు.\n" + (result.message || result.error || JSON.stringify(result)));
+    }
+  } catch (error) {
+    showStatus("లోపం: " + error.message + "\nCloudflare Worker, R2 public URL, API Secret, Instagram token/permissions తనిఖీ చేయాలి.");
+  } finally {
+    publishBtn.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
